@@ -1,0 +1,10 @@
+{
+  "id": "kami-ui",
+  "name": "Kami UI",
+  "version": "0.1.1",
+  "minAppVersion": "1.6.0",
+  "description": "Barra superior de búsqueda y comandos con interruptor, y selector de imagen de fondo para Kami Theme.",
+  "author": "Kami",
+  "authorUrl": "https://github.com/kmor8",
+  "isDesktopOnly": true
+}

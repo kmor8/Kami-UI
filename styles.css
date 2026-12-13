@@ -1,0 +1,89 @@
+/* Barra de búsqueda / comandos */
+.kami-ui-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  height: 36px;
+  box-sizing: border-box;
+  padding: 3px 8px;
+  z-index: 30;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+/* Interruptor tipo iOS: gris = buscar, color de acento = comando */
+.kami-ui-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 50px; height: 24px; padding: 0;
+  border: 0; border-radius: 12px; cursor: pointer;
+  background: #d4d4d4 !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12) !important;
+  outline: none;
+  transition: background-color 0.2s ease;
+}
+.kami-ui-switch.is-on { background: var(--interactive-accent) !important; }
+.kami-ui-sw-ic { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; color: rgba(255, 255, 255, 0.95); }
+.kami-ui-sw-ic svg { width: 12px; height: 12px; }
+.kami-ui-sw-ic.is-left { left: 6px; }
+.kami-ui-sw-ic.is-right { right: 6px; }
+.kami-ui-knob {
+  position: absolute; top: 3px; left: 3px;
+  width: 18px; height: 18px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #fff; color: #6b665e;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease;
+}
+.kami-ui-knob svg { width: 11px; height: 11px; }
+.kami-ui-switch.is-on .kami-ui-knob { transform: translateX(26px); color: var(--interactive-accent); }
+.kami-ui-switch:focus-visible { box-shadow: 0 0 0 2px color-mix(in srgb, var(--interactive-accent) 50%, transparent) !important; }
+.kami-ui-field {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px;
+  height: 100%; padding: 0 6px 0 2px; box-sizing: border-box;
+  background: var(--background-secondary); border: 1px solid transparent; border-radius: 10px;
+}
+.kami-ui-field:focus-within { border-color: var(--interactive-accent); background: var(--background-primary); }
+.kami-ui-input {
+  flex: 1; min-width: 0; height: 100%;
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+  padding: 0 4px; font-size: 13px;
+}
+.kami-ui-hint { font-size: var(--font-ui-smaller); color: var(--text-faint); white-space: nowrap; }
+.kami-ui-results {
+  position: absolute; left: 10px; right: 10px; top: calc(100% + 4px);
+  max-height: 60vh; overflow-y: auto;
+  padding: 4px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-l);
+}
+.kami-ui-item { display: flex; justify-content: space-between; gap: 12px; padding: 7px 10px; border-radius: 6px; cursor: pointer; }
+.kami-ui-item.is-selected { background: var(--background-modifier-hover); }
+.kami-ui-item-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kami-ui-item-detail { color: var(--text-faint); font-size: var(--font-ui-smaller); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 45%; }
+
+/* Botones para mostrar/ocultar los paneles laterales (siempre a mano) */
+.kami-ui-panelbtn {
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 100%; padding: 0;
+  background: transparent !important; box-shadow: none !important; border: 0;
+  border-radius: 8px; color: var(--text-faint); cursor: pointer;
+}
+.kami-ui-panelbtn svg { width: 17px; height: 17px; }
+.kami-ui-panelbtn:hover { color: var(--text-normal); background: var(--background-modifier-hover) !important; }
+.kami-ui-panelbtn.is-open { color: var(--text-accent); }
+
+/* Animaciones */
+.kami-ui-panelbtn { transition: color .2s ease, background-color .2s ease, transform .15s ease; }
+.kami-ui-panelbtn:active { transform: scale(.88); }
+.kami-ui-field { transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease; }
+.kami-ui-field:focus-within { box-shadow: 0 2px 10px color-mix(in srgb, var(--interactive-accent) 22%, transparent); }
+.kami-ui-knob { transition: transform .28s cubic-bezier(.3, 1.4, .5, 1), color .2s ease; }
+.kami-ui-results { animation: kami-ui-pop .16s ease-out; transform-origin: top center; }
+.kami-ui-item { transition: background-color .12s ease; }
+@keyframes kami-ui-pop { from { opacity: 0; transform: translateY(-6px) scale(.985); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .kami-ui-results { animation: none; } }
+
+/* El aspecto de "isla" con Kami Theme lo pone el propio tema (theme.css). */
