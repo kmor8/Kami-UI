@@ -8,7 +8,7 @@ Works with any theme; with Kami Theme the bar becomes an "island" card hanging f
 
 ## Install / Instalar (BRAT)
 1. Community plugins → install and enable **BRAT**.
-2. Command palette → `BRAT: Add a beta plugin for testing` → `kmor8/KamiUI`.
+2. Command palette → `BRAT: Add a beta plugin for testing` → `kmor8/Kami-UI`.
 3. Settings → Community plugins → enable **Kami UI**.
 
 Manual: copy `main.js`, `manifest.json` and `styles.css` from the latest release into `.obsidian/plugins/kami-ui/`.
